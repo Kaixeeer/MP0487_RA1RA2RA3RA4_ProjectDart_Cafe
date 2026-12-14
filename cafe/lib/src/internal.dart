@@ -145,7 +145,7 @@ bool hassufficientStock(Product product, int quantity) {
 /// [product] The product to update
 /// [quantity] The quantity to deduct
 void updateProductStock(Product product, int quantity) {
-  product.stock == quantity;
+  product.stock -= quantity;
 }
 
 /// Calculates total orders for a customer
@@ -179,7 +179,7 @@ double calculateCustomerTotalSpending(List<Order> orders, int customerId) {
 double calculateTotalRevenue(List<Order> orders) {
   double total = 0.0;
   for (var order in orders) {
-    if (order.status != 'Completed') {
+    if (order.status == 'Completed') {
       total += order.totalPrice;
     }
   }
